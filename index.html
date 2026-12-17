@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Funciones Trigonométricas Periódicas | U.E. María Auxiliadora</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script>
+        window.MathJax = {
+            tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+    <!-- PANTALLA 1: INICIO -->
+    <div id="intro-splash" role="button" tabindex="0" aria-label="Entrar al saludo de presentación">
+        <div class="splash-content">
+            <div class="video-frame">
+                <img src="fondo_mate_tech.jpg.jpg" alt="Creadores de la Trigonometría y Tecnología" class="anim-video-img">
+            </div>
+            <h1>Funciones Trigonométricas Periódicas</h1>
+            <p class="subtitle">Unidad Educativa Fiscomisional "María Auxiliadora" • Informática</p>
+            <span class="tap-hint">Toca en cualquier parte de la pantalla para entrar</span>
+        </div>
+    </div>
+
+    <button type="button" id="music-toggle" class="music-toggle" aria-label="Pausar música de fondo" title="Pausar música">
+        <span class="music-icon" aria-hidden="true">🔊</span>
+        <span class="music-label">Música</span>
+    </button>
+
+    <!-- PANTALLA 2: SALUDO ANIMADO CON ONDAS -->
+    <div id="welcome-stage" aria-hidden="true">
+        <canvas id="welcome-wave-canvas"></canvas>
+        <div class="welcome-card">
+            <span class="welcome-chip">3ro de Bachillerato de Informática</span>
+            <h2 class="welcome-title">¡HOLA A TODOS!</h2>
+            <p class="welcome-sub">Esperamos que se encuentren bien.</p>
+            <div class="welcome-formulas">
+                <span>$y = \sin(x)$</span>
+                <span>$y = \cos(x)$</span>
+                <span>$f(x + T) = f(x)$</span>
+            </div>
+            <p class="welcome-topic-label">Hoy presentamos el tema:</p>
+            <h3 class="welcome-topic">Funciones Trigonométricas Periódicas</h3>
+            <button type="button" class="tap-hint welcome-btn" id="btn-comenzar">
+                Comenzar presentación →
+            </button>
+        </div>
+    </div>
+
+    <!-- FONDO DE PARTÍCULAS -->
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- MENÚ SUPERIOR -->
+    <header class="navbar">
+        <div class="nav-brand">Trigonometría &amp; Tech</div>
+        <button type="button" class="menu-toggle" id="menu-btn" aria-label="Abrir menú">☰ Menú</button>
+        <nav class="nav-links" id="nav-menu">
+            <button type="button" class="nav-item active" data-target="slide-0">1. Portada</button>
+            <button type="button" class="nav-item" data-target="slide-1">2. Fundamentos</button>
+            <button type="button" class="nav-item" data-target="slide-2">3. Funciones</button>
+            <button type="button" class="nav-item" data-target="slide-3">4. Simulador Ondas</button>
+            <button type="button" class="nav-item" data-target="slide-4">5. Informática</button>
+            <button type="button" class="nav-item" data-target="slide-5">6. Actividad &amp; Hosting</button>
+            <button type="button" class="nav-item" data-target="slide-6">7. Origen e Historia</button>
+        </nav>
+    </header>
+
+    <!-- CONTENEDOR DE DIAPOSITIVAS -->
+    <main class="presentation-container">
+
+        <!-- DIAPOSITIVA 1: PORTADA -->
+        <section class="slide active" id="slide-0">
+            <div class="glass-card hero-card">
+                <div class="badge-glow">3ro de Bachillerato de Informática</div>
+                <h1 class="gradient-title">Funciones Trigonométricas Periódicas</h1>
+                <p class="lead-text">Modelado matemático, análisis de ondas y procesamiento digital de señales.</p>
+
+                <div class="hero-grid">
+                    <div class="video-container">
+                        <img src="fondo_mate_tech.jpg.jpg" alt="Creadores de la Trigonometría" class="floating-img">
+                        <div class="img-caption">Euler y Fourier: De las ondas periódicas al procesamiento digital</div>
+                    </div>
+
+                    <div class="integrantes-box">
+                        <h3>Integrantes del Equipo</h3>
+                        <ul class="integrantes-list">
+                            <li>Chochos Bautista Flor</li>
+                            <li>Ganchozo Peñarrieta Daniela</li>
+                            <li>Medina Perea Hellen</li>
+                            <li>Montaño Nuñez Fiorella</li>
+                            <li>Quiñonez Valencia Koralis</li>
+                            <li>Rosado Suarez Kiara</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- DIAPOSITIVA 2: FUNDAMENTOS -->
+        <section class="slide" id="slide-1">
+            <div class="glass-card">
+                <h2 class="section-title">Fundamentos y Circunferencia Unitaria</h2>
+                <p class="lead-text">
+                    Una función es <strong>periódica</strong> cuando sus valores se repiten exactamente cada intervalo constante llamado <strong>periodo ($T$)</strong>, cumpliendo la igualdad $f(x + T) = f(x)$ para todo $x$ en su dominio. En la práctica, esto significa que el comportamiento de un ciclo completo se copia una y otra vez a lo largo del eje horizontal.
+                </p>
+
+                <div class="fundamentos-extra-banner">
+                    <div>
+                        <strong>Ciclo completo:</strong> $T = \frac{2\pi}{|B|}$ en ondas sinusoidales estándar.
+                    </div>
+                    <div>
+                        <strong>Ángulos notables:</strong> $0^\circ$ ($0$), $30^\circ$ ($\frac{\pi}{6}$), $45^\circ$ ($\frac{\pi}{4}$), $60^\circ$ ($\frac{\pi}{3}$), $90^\circ$ ($\frac{\pi}{2}$).
+                    </div>
+                </div>
+
+                <div class="two-col">
+                    <div class="info-box color-cyan">
+                        <h3>Circunferencia Unitaria ($r = 1$)</h3>
+                        <p>Es un círculo de radio $1$ centrado en el origen $(0, 0)$ del plano cartesiano. Cada ángulo $\theta$ medido desde el eje positivo $X$ ubica un punto en su borde:</p>
+                        <ul>
+                            <li><strong>Coordenada $X$:</strong> $\cos(\theta)$ (proyección horizontal).</li>
+                            <li><strong>Coordenada $Y$:</strong> $\sin(\theta)$ (proyección vertical).</li>
+                            <li><strong>Vuelta completa:</strong> $360^\circ = 2\pi\text{ rad}$.</li>
+                            <li><strong>Identidad pitagórica:</strong> $\sin^2(\theta) + \cos^2(\theta) = 1$, deducida directamente del triángulo rectángulo con hipotenusa $1$.</li>
+                            <li><strong>Signos por cuadrante:</strong> en el I cuadrante ambos son positivos; en el II, $\sin(\theta) &gt; 0$ y $\cos(\theta) &lt; 0$.</li>
+                        </ul>
+
+                        <div class="diagram-box">
+                            <canvas id="unit-circle-canvas" width="320" height="220"></canvas>
+                            <div class="diagram-caption">
+                                Diagrama de circunferencia unitaria: radio $r = 1$, eje $X$ ($\cos\theta$) y eje $Y$ ($\sin\theta$).
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="info-box color-pink">
+                        <h3>Pioneros Históricos</h3>
+                        <p><strong>Leonhard Euler:</strong> Consolidó la notación funcional moderna y conectó las funciones trigonométricas con la exponencial compleja mediante la identidad $e^{i\theta} = \cos(\theta) + i\sin(\theta)$.</p>
+                        <p><strong>Joseph Fourier:</strong> Demostró que señales periódicas complejas (como ondas cuadradas, de audio o eléctricas) pueden representarse como sumas de senos y cosenos de distintas frecuencias.</p>
+                        <p><strong>Impacto actual:</strong> Gracias a estas bases hoy existen los filtros digitales, el procesamiento de señales y la compresión de sonido e imágenes.</p>
+
+                        <div class="diagram-box">
+                            <canvas id="fourier-preview-canvas" width="320" height="220"></canvas>
+                            <div class="diagram-caption">
+                                Visualización de ondas periódicas (seno base y composición armónica tipo Fourier).
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- DIAPOSITIVA 3: ESTUDIO DE FUNCIONES -->
+        <section class="slide" id="slide-2">
+            <div class="glass-card">
+                <h2 class="section-title">Estudio de las Funciones Trigonométricas</h2>
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Función</th>
+                                <th>Dominio</th>
+                                <th>Rango</th>
+                                <th>Periodo</th>
+                                <th>Simetría</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Seno $\sin(x)$</strong></td>
+                                <td>$\mathbb{R}$</td>
+                                <td>$[-1, 1]$</td>
+                                <td>$2\pi$</td>
+                                <td>Impar</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Coseno $\cos(x)$</strong></td>
+                                <td>$\mathbb{R}$</td>
+                                <td>$[-1, 1]$</td>
+                                <td>$2\pi$</td>
+                                <td>Par</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Tangente $\tan(x)$</strong></td>
+                                <td>$\mathbb{R} - \{\frac{\pi}{2} + k\pi\}$</td>
+                                <td>$\mathbb{R}$</td>
+                                <td>$\pi$</td>
+                                <td>Impar</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Cotangente $\cot(x)$</strong></td>
+                                <td>$\mathbb{R} - \{k\pi\}$</td>
+                                <td>$\mathbb{R}$</td>
+                                <td>$\pi$</td>
+                                <td>Impar</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Secante $\sec(x)$</strong></td>
+                                <td>$\mathbb{R} - \{\frac{\pi}{2} + k\pi\}$</td>
+                                <td>$(-\infty, -1] \cup [1, \infty)$</td>
+                                <td>$2\pi$</td>
+                                <td>Par</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Cosecante $\csc(x)$</strong></td>
+                                <td>$\mathbb{R} - \{k\pi\}$</td>
+                                <td>$(-\infty, -1] \cup [1, \infty)$</td>
+                                <td>$2\pi$</td>
+                                <td>Impar</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- DIAPOSITIVA 4: SIMULADOR INTERACTIVO -->
+        <section class="slide" id="slide-3">
+            <div class="glass-card">
+                <h2 class="section-title">Simulador de Ondas en Tiempo Real</h2>
+                <p class="formula-banner" id="formula-activa">Ecuación General: y = A · sin(B(x - C)) + D</p>
+
+                <div class="wave-toolbar">
+                    <button type="button" class="wave-mode-btn active" data-wave="sin">Seno sin(x)</button>
+                    <button type="button" class="wave-mode-btn" data-wave="cos">Coseno cos(x)</button>
+                    <button type="button" class="wave-mode-btn" data-wave="tan">Tangente tan(x)</button>
+                    <button type="button" class="wave-mode-btn" id="btn-pausa-onda">Pausar / Reanudar</button>
+                </div>
+
+                <canvas id="wave-canvas" width="700" height="250"></canvas>
+
+                <div class="sliders-grid">
+                    <div class="slider-control">
+                        <label>Amplitud (A): <span id="val-a">1.0</span></label>
+                        <input type="range" id="slider-a" min="0.2" max="2.5" step="0.1" value="1">
+                    </div>
+                    <div class="slider-control">
+                        <label>Frecuencia (B): <span id="val-b">1.0</span></label>
+                        <input type="range" id="slider-b" min="0.5" max="4" step="0.1" value="1">
+                    </div>
+                    <div class="slider-control">
+                        <label>Desfase (C): <span id="val-c">0.0</span></label>
+                        <input type="range" id="slider-c" min="-3.14" max="3.14" step="0.1" value="0">
+                    </div>
+                    <div class="slider-control">
+                        <label>Desplazamiento (D): <span id="val-d">0.0</span></label>
+                        <input type="range" id="slider-d" min="-1.5" max="1.5" step="0.1" value="0">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- DIAPOSITIVA 5: APLICACIONES INFORMÁTICAS -->
+        <section class="slide" id="slide-4">
+            <div class="glass-card">
+                <h2 class="section-title">Aplicaciones en la Informática</h2>
+                <p class="lead-text">
+                    Las funciones periódicas son la base matemática para transmitir datos, procesar sonido y calcular movimiento en entornos digitales.
+                </p>
+
+                <div class="cards-grid">
+                    <div class="tech-card">
+                        <h3>📡 Redes Wi-Fi y Telecomunicaciones</h3>
+                        <p class="lead-text">
+                            Las señales inalámbricas viajan como ondas electromagnéticas portadoras. Para enviar ceros y unos binarios, los transmisores modulan su <strong>amplitud</strong>, <strong>frecuencia</strong> o <strong>fase</strong> mediante expresiones sinusoidales.
+                        </p>
+                        <ul class="tech-bullets">
+                            <li><strong>Portadora senoidal:</strong> $s(t) = A\cos(2\pi f t + \phi)$.</li>
+                            <li><strong>Bandas comunes:</strong> $2.4\text{ GHz}$ y $5\text{ GHz}$ en redes Wi-Fi.</li>
+                        </ul>
+                        <div class="diagram-box">
+                            <canvas id="wifi-wave-canvas" width="280" height="140"></canvas>
+                            <div class="diagram-caption">Modulación de onda: variación de amplitud/frecuencia.</div>
+                        </div>
+                    </div>
+
+                    <div class="tech-card">
+                        <h3>🎵 Audio Digital y Compresión MP3</h3>
+                        <p class="lead-text">
+                            El sonido es una variación periódica de presión en el aire. Al digitalizarlo se toman muestras a intervalos regulares y la <strong>Transformada Rápida de Fourier (FFT)</strong> separa las frecuencias audibles para comprimir archivos como MP3.
+                        </p>
+                        <ul class="tech-bullets">
+                            <li><strong>Muestreo:</strong> $44.1\text{ kHz}$ es habitual en audio estándar.</li>
+                            <li><strong>Compresión:</strong> reduce frecuencias poco perceptibles.</li>
+                        </ul>
+                        <div class="diagram-box">
+                            <canvas id="audio-wave-canvas" width="280" height="140"></canvas>
+                            <div class="diagram-caption">Señal compuesta por armónicos de distinta frecuencia.</div>
+                        </div>
+                    </div>
+
+                    <div class="tech-card">
+                        <h3>🎮 Gráficos 3D y Videojuegos</h3>
+                        <p class="lead-text">
+                            Los motores gráficos usan seno y coseno para girar personajes, cámaras y objetos sin deformarlos, además de simular péndulos, respiración, oleaje o cámaras que oscilan suavemente.
+                        </p>
+                        <ul class="tech-bullets">
+                            <li><strong>Rotación 2D:</strong> $x' = x\cos\theta - y\sin\theta$, $y' = x\sin\theta + y\cos\theta$.</li>
+                            <li><strong>Animación:</strong> ciclos suaves con $\sin$ y $\cos$.</li>
+                        </ul>
+                        <div class="diagram-box">
+                            <canvas id="graphics-orbit-canvas" width="280" height="140"></canvas>
+                            <div class="diagram-caption">Vector rotado $(\cos\theta, \sin\theta)$ y trayectoria circular.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- DIAPOSITIVA 6: HOSTING Y ACTIVIDAD -->
+        <section class="slide" id="slide-5">
+            <div class="glass-card">
+                <h2 class="section-title">Despliegue Web en la Nube y Actividad</h2>
+                <p class="lead-text">Para compartir proyectos interactivos con toda la clase desde cualquier teléfono móvil, se utilizan servicios de alojamiento web estático (Hosting como GitHub Pages, Netlify o Vercel).</p>
+
+                <div class="two-col">
+                    <div class="info-box color-cyan">
+                        <h3>🌐 ¿Cómo funciona el Hosting?</h3>
+                        <p>Al subir los archivos a un servidor en la nube, se genera una URL pública accesible mediante código QR o enlace directo.</p>
+                    </div>
+                    <div class="info-box color-pink">
+                        <h3>📱 Actividad Práctica Grupal</h3>
+                        <p>Como actividad complementaria, el curso ingresará al formulario para evaluar lo aprendido y visualizar los resultados tabulados.</p>
+                    </div>
+                </div>
+
+                <div class="survey-actions">
+                    <button type="button" class="btn-primary" onclick="abrirModalEncuesta()">📝 Abrir Formulario de Actividad (Aparte)</button>
+                </div>
+
+                <div class="results-panel" id="results-panel">
+                    <h3>Resultados Tabulados en Vivo (<span id="total-votos">0</span> registros)</h3>
+                    <div id="bars-container"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- DIAPOSITIVA 7: ORIGEN E HISTORIA -->
+        <section class="slide" id="slide-6">
+            <div class="glass-card">
+                <h2 class="section-title">Origen e Historia de las Funciones Periódicas</h2>
+                <p class="lead-text">
+                    La trigonometría nació como una herramienta práctica para medir ángulos, distancias y ciclos de la naturaleza. Con el tiempo, esas relaciones geométricas se transformaron en <strong>funciones periódicas</strong> capaces de describir fenómenos repetitivos.
+                </p>
+
+                <div class="timeline-grid">
+                    <div class="info-box color-cyan">
+                        <h3>1. ¿Dónde nace? (Astronomía y Medición)</h3>
+                        <p>
+                            Surgió en civilizaciones antiguas (babilónica, egipcia y griega) para resolver problemas de agrimensura, navegación y observación astronómica: calcular alturas, distancias y el movimiento regular de los astros.
+                        </p>
+                        <ul class="tech-bullets">
+                            <li><strong>Medición angular:</strong> división del círculo y relación entre arcos, cuerdas y ángulos.</li>
+                            <li><strong>Ciclos naturales:</strong> días, estaciones y fases lunares motivaron el estudio de repeticiones constantes.</li>
+                        </ul>
+                    </div>
+
+                    <div class="info-box color-pink">
+                        <h3>2. ¿Quiénes impulsaron su evolución?</h3>
+                        <p>
+                            En la antigüedad destacan <strong>Hiparco</strong> y <strong>Ptolomeo</strong> con tablas trigonométricas para astronomía, seguidos por aportes clave en matemáticas árabes e indias.
+                        </p>
+                        <ul class="tech-bullets">
+                            <li><strong>Leonhard Euler:</strong> consolidó la notación moderna y conectó $\sin(x)$ y $\cos(x)$ con $e^{i\theta} = \cos(\theta) + i\sin(\theta)$.</li>
+                            <li><strong>Joseph Fourier:</strong> demostró que ondas periódicas complejas pueden expresarse como sumas de senos y cosenos.</li>
+                        </ul>
+                    </div>
+
+                    <div class="info-box color-cyan">
+                        <h3>3. De la geometría a la función periódica</h3>
+                        <p>
+                            Al pasar del triángulo rectángulo a la circunferencia unitaria y al plano cartesiano, el ángulo pasó a tratarse como una variable continua $x$ en radianes, permitiendo modelar ondas y ciclos en el tiempo o el espacio.
+                        </p>
+                        <ul class="tech-bullets">
+                            <li><strong>Variable continua:</strong> facilita analizar periodos $T$, amplitudes y desfases.</li>
+                            <li><strong>Puente con la informática:</strong> base para señales, audio, telecomunicaciones y gráficos.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTROLES RÁPIDOS DE DIAPOSITIVAS -->
+        <div class="slide-pager">
+            <button type="button" class="pager-btn" id="btn-prev-slide">← Anterior</button>
+            <span class="pager-indicator" id="slide-indicator">Diapositiva 1 de 7</span>
+            <button type="button" class="pager-btn" id="btn-next-slide">Siguiente →</button>
+        </div>
+
+    </main>
+
+    <!-- MODAL PARA EL FORMULARIO Y RESULTADOS -->
+    <div class="modal-overlay" id="survey-modal">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3>Formulario de Actividad Estudiantil</h3>
+                <button type="button" class="close-btn" onclick="cerrarModalEncuesta()">✕</button>
+            </div>
+            <form id="survey-form">
+                <div class="form-group">
+                    <label>Apellidos y Nombres del Estudiante:</label>
+                    <input type="text" id="student-name" required placeholder="Ej: Pérez Gómez Juan">
+                </div>
+                <div class="form-group">
+                    <label>1. ¿Comprendiste la relación entre trigonometría e informática?</label>
+                    <select id="q1">
+                        <option value="Excelente">Sí, quedó muy claro</option>
+                        <option value="Bueno">Parcialmente</option>
+                        <option value="Regular">Necesito repasar más</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>2. ¿Qué aplicación informática te pareció más interesante?</label>
+                    <select id="q2">
+                        <option value="Wi-Fi y Señales">Redes Wi-Fi y Señales</option>
+                        <option value="Audio MP3">Compresión de Audio MP3</option>
+                        <option value="Gráficos 3D">Videojuegos y Gráficos 3D</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>3. ¿El simulador interactivo ayudó a visualizar las ondas?</label>
+                    <select id="q3">
+                        <option value="Totalmente">Sí, totalmente</option>
+                        <option value="Un poco">Un poco</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-primary" style="width: 100%;">Registrar Respuesta</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
